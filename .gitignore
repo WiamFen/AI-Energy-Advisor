@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+venv/
+.env
+rag/vector_store/
+rag/documents/raw/
+rag/documents/processed/
+.ipynb_checkpoints/
