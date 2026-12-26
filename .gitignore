@@ -1,8 +1,17 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.venv/
 venv/
+
+# Environment variables
 .env
+
+# RAG data
 rag/vector_store/
 rag/documents/raw/
 rag/documents/processed/
+
+# Jupyter
 .ipynb_checkpoints/
