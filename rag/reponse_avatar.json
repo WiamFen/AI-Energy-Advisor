@@ -1,0 +1,11 @@
+{
+  "question": "Comment réduire la consommation des appareils en veille ?",
+  "answer": "Éteignez simultanément tous vos équipements en veille en utilisant une multiprise à interrupteur, comme indiqué dans le passage du document guide-comment-reduire-facture-electricite.pdf, page 7.",
+  "language": "fr",
+  "sources": [
+    {
+      "document": "guide-comment-reduire-facture-electricite.pdf",
+      "page": 7
+    }
+  ]
+}

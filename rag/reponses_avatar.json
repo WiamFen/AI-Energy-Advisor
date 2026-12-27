@@ -1,0 +1,117 @@
+[
+  {
+    "question": "Comment réduire la consommation des appareils en veille ?",
+    "answer": "Éteignez simultanément tous vos équipements en veille en utilisant une multiprise à interrupteur, comme indiqué dans le passage du document guide-comment-reduire-facture-electricite.pdf, page 7.",
+    "language": "fr",
+    "sources": [
+      {
+        "document": "guide-comment-reduire-facture-electricite.pdf",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "question": "Quels appareils consomment le plus d'électricité ?",
+    "answer": "Les appareils qui consomment le plus d'électricité sont les climatiseurs, les téléviseurs et les ordinateurs, en particulier ceux qui sont laissés en veille ou en pause.",
+    "language": "fr",
+    "sources": [
+      {
+        "document": "guide-comment-reduire-factures-eau-energie.pdf",
+        "page": 5
+      },
+      {
+        "document": "guide-comment-reduire-facture-electricite.pdf",
+        "page": 18
+      }
+    ]
+  },
+  {
+    "question": "Comment réduire la consommation du chauffage ?",
+    "answer": "Il est possible de réduire la consommation du chauffage en réalisant des économies d'énergie dans son logement. Selon le guide, l'isolation permet de réduire les déperditions par le toit, les murs, les fenêtres et les planchers bas et d'éviter les infiltrations d'air. Il est également recommandé de disposer d'un thermostat programmable pour ses radiateurs ou son système de plancher chauffant électrique, qui permet de maintenir le logement à la température choisie mais aussi de moduler le chauffage selon ses besoins au cours de la journée et de la semaine.",
+    "language": "fr",
+    "sources": [
+      {
+        "document": "guide-comment-reduire-facture-electricite.pdf",
+        "page": 8
+      },
+      {
+        "document": "guide-comment-reduire-facture-electricite.pdf",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "question": "Comment utiliser efficacement la climatisation ?",
+    "answer": "Utilisez la climatisation uniquement lorsque la température de la pièce dépasse 26 °C, en respectant un écart de 5 ou 6 °C maximum avec l’extérieur afin d’éviter tout choc thermique.",
+    "language": "fr",
+    "sources": [
+      {
+        "document": "guide-comment-reduire-facture-electricite.pdf",
+        "page": 12
+      }
+    ]
+  },
+  {
+    "question": "Comment économiser l'électricité du chauffe-eau ?",
+    "answer": "Il est possible d'économiser l'électricité du chauffe-eau en choisissant un chauffe-eau thermodynamique ou un chauffe-eau solaire individuel (CESI), qui consomment en moyenne 2,2 fois moins d'énergie que les modèles électriques les plus répandus. Il est également possible d'économiser en choisissant un chauffe-eau électrique classé A+, qui peut économiser jusqu'à 150 €/an en moyenne.",
+    "language": "fr",
+    "sources": [
+      {
+        "document": "guide-comment-reduire-facture-electricite.pdf",
+        "page": 10
+      }
+    ]
+  },
+  {
+    "question": "Comment réduire la consommation de l'éclairage ?",
+    "answer": "Pour réduire la consommation de l'éclairage, il faut veiller à ce que les installations éclairagères soient optimisées et respectent les seuils recommandés par la norme en vigueur. Cela peut être réalisé en utilisant des systèmes de gestion de l’éclairage qui limitent le temps de fonctionnement des systèmes d’éclairage au temps d’occupation des locaux et ajustent le niveau d’éclairage artificiel selon les besoins.",
+    "language": "fr",
+    "sources": [
+      {
+        "document": "Guide des bonnes pratiques d'économie d'énergie dans les bâtiments publics.pdf",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "question": "Comment limiter la consommation pendant les heures de pointe ?",
+    "answer": "Décaler l'usage de ses machines en dehors des heures de pointe (de 7 h à 11 h le matin et de 18 h à 20 h le soir) est une méthode pour limiter la consommation pendant ces heures.",
+    "language": "fr",
+    "sources": [
+      {
+        "document": "guide-comment-reduire-facture-electricite.pdf",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "question": "Quels gestes permettent de réaliser des économies d'énergie ?",
+    "answer": "Les gestes qui permettent de réaliser des économies d'énergie sont : éviter de laisser des appareils en veille, vérifier la consommation de tous les appareils électriques de la maison en consultant la notice du fabricant, relever les chiffres inscrits sur votre compteur d'eau avant d'aller vous coucher, chercher la fuite si ces chiffres sont différents et que personne n'a utilisé d'eau dans la nuit, régler la température de l'eau pour réduire la dépense d'énergie, prendre des douches courtes et couper l'eau pendant le savonnage, fermer les robinets mitigeurs à droite pour éviter de solliciter inutilement le chauffe-eau à chaque fois que l'on ouvre les robinets, détartrer régulièrement le chauffe-eau et effectuer une vérification régulière de la soupape de sécurité sur l'arrivée d'eau froide, ne pas prélaver la vaisselle lorsque l'on possède un lave-vaisselle, utiliser une brosse pour frotter les restes alimentaires plutôt que de passer la vaisselle sous l'eau chaude, utiliser un mousseur (ou aérateur) placé sur le robinet pour réduire le débit d'eau, utiliser un sablier ou un minuteur dans la salle de bain pour ne pas prendre des douches de plus de 5 minutes, utiliser une douchette économe pour limiter le débit d'eau tout en optimisant la pression du jet.",
+    "language": "fr",
+    "sources": [
+      {
+        "document": "guide-comment-reduire-factures-eau-energie.pdf",
+        "page": 3
+      },
+      {
+        "document": "guide-comment-reduire-facture-electricite.pdf",
+        "page": 11
+      },
+      {
+        "document": "guide-comment-reduire-factures-eau-energie.pdf",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "question": "Pourquoi faut-il éteindre les appareils inutilisés ?",
+    "answer": "Pour réduire la consommation d'énergie, il faut éteindre les appareils inutilisés pour éviter les surconsommations et les pertes d'énergie. Cela est justifié par le passage du document guide-comment-reduire-facture-electricite.pdf, page 7, qui recommande d'utiliser une multiprise à interrupteur pour éteindre simultanément tous les équipements et éviter qu'ils restent en veille.",
+    "language": "fr",
+    "sources": [
+      {
+        "document": "guide-comment-reduire-facture-electricite.pdf",
+        "page": 7
+      }
+    ]
+  }
+]
