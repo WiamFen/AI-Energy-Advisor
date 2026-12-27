@@ -6,3 +6,21 @@ rag/vector_store/
 rag/documents/raw/
 rag/documents/processed/
 .ipynb_checkpoints/
+
+# Environment variables and API keys
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Generated files
+rag/vector_store/
