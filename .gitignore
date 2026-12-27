@@ -1,26 +1,24 @@
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.venv/
 venv/
-.env
-rag/vector_store/
-rag/documents/raw/
-rag/documents/processed/
-.ipynb_checkpoints/
 
 # Environment variables and API keys
 .env
 .env.*
 !.env.example
 
-# Python
-__pycache__/
-*.py[cod]
-venv/
-.venv/
+# RAG data
+rag/vector_store/
+rag/documents/raw/
+rag/documents/processed/
+
+# Jupyter
+.ipynb_checkpoints/
 
 # IDE
 .vscode/
 .idea/
-
-# Generated files
-rag/vector_store/
