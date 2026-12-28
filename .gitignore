@@ -22,3 +22,9 @@ rag/documents/processed/
 # IDE
 .vscode/
 .idea/
+forecasting/ml/data/raw/*
+forecasting/ml/data/processed/*
+forecasting/ml/reports/
+forecasting/experiments.log
+!forecasting/ml/data/raw/.gitkeep
+!forecasting/ml/data/processed/.gitkeep
