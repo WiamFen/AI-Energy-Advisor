@@ -1,0 +1,37 @@
+{
+  "split": "test (période la plus récente, jamais vue à l'entraînement)",
+  "unit": "kW",
+  "model": {
+    "type": "GRU",
+    "window_hours": 168,
+    "units": 128,
+    "horizon_hours": 24
+  },
+  "note_mape": "MAPE calculée seulement où la conso réelle >= 0.2 kW (sinon instable)",
+  "results": {
+    "naive (dernière valeur)": {
+      "MAE": 0.6696,
+      "RMSE": 0.9219,
+      "sMAPE_pct": 64.43,
+      "MAPE_pct": 96.56
+    },
+    "saisonnière (hier même heure)": {
+      "MAE": 0.5039,
+      "RMSE": 0.75,
+      "sMAPE_pct": 48.79,
+      "MAPE_pct": 66.21
+    },
+    "hebdo (même heure sem. dernière)": {
+      "MAE": 0.552,
+      "RMSE": 0.7888,
+      "sMAPE_pct": 55.54,
+      "MAPE_pct": 76.69
+    },
+    "GRU": {
+      "MAE": 0.4071,
+      "RMSE": 0.5926,
+      "sMAPE_pct": 43.02,
+      "MAPE_pct": 49.53
+    }
+  }
+}
