@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watt, conseiller énergie</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12343b;--bg:#dfeae8;--panel:#fbfdfc;--teal:#0f766e;--peak:#e07a10}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 'Bricolage Grotesque',sans-serif;background:var(--bg);color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(240px,34%) 1fr;height:100vh}
+#stage{position:relative;min-height:0;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fff,var(--bg) 70%)}
+#stage canvas{display:block;position:absolute;inset:0}#state{position:absolute;left:16px;bottom:12px;font-weight:700}
+section{display:flex;flex-direction:column;gap:14px;padding:20px;overflow:auto;min-height:0}section>*{flex:none}
+h1{margin:0;font-size:24px}h2{margin:0 0 6px;font-size:17px}
+.card{background:var(--panel);border-radius:10px;padding:14px}
+.row{display:flex;gap:8px}input[type=text]{flex:1;min-width:0;padding:12px;border:2px solid var(--ink);border-radius:6px;font:inherit}
+button{padding:10px 16px;border:0;border-radius:6px;background:var(--ink);color:#fff;font:inherit;cursor:pointer}button.on{background:var(--peak)}
+#log{height:150px;overflow:auto}#log p{margin:0 0 8px}#log .me{font-weight:700;color:var(--teal)}
+#kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+#kpi b{display:block;font-size:26px}.box{position:relative;height:260px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--bg)}
+tr.peak td{background:#fdf0dd}
+@media(max-width:700px){main{grid-template-columns:1fr;grid-template-rows:38vh 1fr}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/",
+"@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.3.0/lib/three-vrm.module.min.js"}}</script>
+</head><body><main>
+<div id="stage"><div id="state">Chargement de l’avatar…</div></div>
+<section>
+<h1>Watt, votre conseiller énergie</h1>
+<div class="row"><input type="text" id="q" placeholder="Écrivez votre question ici" aria-label="Votre question">
+<button id="send">Envoyer</button><button id="mic">Parler</button></div>
+<div id="log" class="card" aria-live="polite">Exemple : « Comment réduire ma pointe en soirée ? »</div>
+<div id="kpi"></div>
+<div class="card"><div class="box"><canvas id="chart"></canvas></div></div>
+<div class="card scroll"><h2>Détail des calculs (kW)</h2><table id="tab"></table></div>
+<label>Vos données (CSV) <input type="file" id="csv" accept=".csv"></label>
+<label>Changer d’avatar (.vrm) <input type="file" id="vrm" accept=".vrm"></label>
+</section></main>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {VRMLoaderPlugin,VRMUtils} from '@pixiv/three-vrm';
+const $=id=>document.getElementById(id), stage=$('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(devicePixelRatio);stage.prepend(renderer.domElement);
+const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(28,1,.1,20);
+camera.position.set(0,1.35,2.3);camera.lookAt(0,1.2,0);
+const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(1,2,2);
+scene.add(sun,new THREE.AmbientLight(0xffffff,1));
+new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);
+camera.aspect=w/h;camera.updateProjectionMatrix()}).observe(stage);
+
+let vrm=null,state='prêt',emotion='neutral',pointUntil=0,viseme='aa';
+const loader=new GLTFLoader();loader.register(p=>new VRMLoaderPlugin(p));
+function load(url){loader.load(url,g=>{if(vrm){scene.remove(vrm.scene);VRMUtils.deepDispose(vrm.scene)}
+ vrm=g.userData.vrm;VRMUtils.rotateVRM0(vrm);scene.add(vrm.scene);setState('prêt')},undefined,
+ ()=>$('state').textContent='Ajoutez un fichier avatar.vrm (bouton en bas)')}
+load('/static/avatar.vrm');
+$('vrm').onchange=e=>e.target.files[0]&&load(URL.createObjectURL(e.target.files[0]));
+function setState(s){state=s;$('state').textContent={'prêt':'Je vous écoute quand vous voulez',écoute:'J’écoute…',réflexion:'J’analyse…',parole:'Je vous explique'}[s]}
+
+const clock=new THREE.Clock();
+renderer.setAnimationLoop(()=>{
+ const dt=clock.getDelta(),t=clock.elapsedTime;
+ if(vrm){
+  const s=vrm.meta.metaVersion==='0'?-1:1, bone=n=>vrm.humanoid.getNormalizedBoneNode(n);
+  const ease=(o,axis,v)=>o.rotation[axis]+=(v-o.rotation[axis])*Math.min(1,dt*5);
+  const pointing=t<pointUntil, talk=state==='parole';
+  ease(bone('leftUpperArm'),'z',s*(pointing?-.15:-1.25));      // désigne le graphique
+  ease(bone('rightUpperArm'),'z',s*1.25);
+  ease(bone('rightLowerArm'),'y',talk?.5+Math.sin(t*3)*.25:0); // geste en parlant
+  ease(bone('head'),'z',state==='réflexion'?.2:0);
+  ease(bone('head'),'y',pointing?.3:Math.sin(t*.7)*.05);
+  bone('chest').rotation.x=Math.sin(t*1.6)*.015;                // respiration
+  const face=vrm.expressionManager;
+  for(const e of ['happy','sad','relaxed'])face.setValue(e,e===emotion?.5:0);
+  face.setValue('blink',t%4<.12?1:0);
+  for(const v of ['aa','ih','ou'])face.setValue(v,talk&&v===viseme?Math.abs(Math.sin(t*11))*.8:0);
+  vrm.update(dt);
+ }
+ renderer.render(scene,camera)});
+
+let data=[[18,1],[19,2],[20,3],[21,2],[22,1]].map(([h,p])=>({timestamp:`2026-12-01 ${h}:00:00`,power_kw:p,duration_hours:1}));
+const chart=new Chart($('chart'),{type:'line',data:{labels:[],datasets:[]},options:{maintainAspectRatio:false,
+ scales:{y:{beginAtZero:true,title:{display:true,text:'kW'}}}}});
+function draw(c){const hours=c.peak_hours||[19,20,21], peak=c.labels.map(l=>hours.includes(+l.slice(0,2)));
+ const line=(label,d,color)=>({label,data:d,borderColor:color,backgroundColor:color});
+ chart.data.labels=c.labels;
+ chart.data.datasets=[{...line('Actuel',c.baseline,'#12343b'),pointRadius:peak.map(p=>p?7:3)}];
+ if(c.reduction)chart.data.datasets.push(line('Réduction',c.reduction,'#0f766e'),line('Décalage',c.shifting,'#e07a10'));
+ chart.update();
+ const n=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:2});
+ const kwh=a=>a.reduce((t,v,i)=>t+v*(data[i]?.duration_hours??1),0);
+ const cards=[['Pointe actuelle',n(Math.max(...c.baseline))+' kW'],['Énergie actuelle',n(kwh(c.baseline))+' kWh']];
+ if(c.reduction)cards.push(['Économie par réduction',n(kwh(c.baseline)-kwh(c.reduction))+' kWh'],['Pointe après décalage',n(Math.max(...c.shifting))+' kW']);
+ $('kpi').innerHTML=cards.map(([t,v])=>`<div class="card">${t}<b>${v}</b></div>`).join('');
+ const cols=[c.baseline,c.reduction,c.shifting].filter(Boolean);
+ $('tab').innerHTML='<tr>'+['Heure','Actuel','Réduction','Décalage'].slice(0,cols.length+1).map(h=>`<th>${h}</th>`).join('')+'</tr>'+
+  c.labels.map((l,i)=>`<tr class="${peak[i]?'peak':''}"><td>${l.replace(/[<>&]/g,'')}</td>${cols.map(a=>`<td>${n(a[i])}</td>`).join('')}</tr>`).join('')}
+const showData=()=>draw({labels:data.map(r=>r.timestamp.slice(11,16)),baseline:data.map(r=>r.power_kw)});
+showData();
+$('csv').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ data=(await f.text()).trim().split(/\r?\n/).slice(1).map(l=>{const [timestamp,p,d]=l.split(',');return{timestamp,power_kw:+p,duration_hours:+d}});showData()};
+
+function log(text,cls){const p=document.createElement('p');p.textContent=text;p.className=cls||'';$('log').append(p);$('log').scrollTop=$('log').scrollHeight}
+function speak(text){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';
+ u.voice=speechSynthesis.getVoices().find(v=>v.lang.startsWith('fr'))||null;
+ u.onstart=()=>setState('parole');u.onend=u.onerror=()=>{setState('prêt');emotion='neutral'};
+ u.onboundary=()=>viseme=['aa','ih','ou'][Math.random()*3|0];speechSynthesis.speak(u)}
+async function ask(){const message=$('q').value.trim();if(!message)return;
+ log(message,'me');$('q').value='';setState('réflexion');
+ try{const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,consumption_data:data})});
+  if(!r.ok)throw new Error(r.status);const out=await r.json();
+  if(out.data)data=out.data;emotion=out.emotion;if(out.chart)draw(out.chart);if(out.point)pointUntil=clock.elapsedTime+8;
+  log(out.answer);if(out.sources?.length)log('Sources : '+out.sources.map(s=>`${s.document}, page ${s.page}`).join(' ; '));
+  speak(out.answer)
+ }catch(e){setState('prêt');log('Le serveur n’a pas répondu. Vérifiez qu’uvicorn tourne et que le CSV est valide.')}}
+$('send').onclick=ask;$('q').onkeydown=e=>e.key==='Enter'&&ask();
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('mic').onclick=()=>{if(!SR)return log('Micro non disponible ici. Essayez Chrome ou Edge.');
+ speechSynthesis.cancel();const rec=new SR();rec.lang='fr-FR';rec.interimResults=true;
+ rec.onstart=()=>{setState('écoute');$('mic').className='on'};
+ rec.onerror=e=>log('Erreur micro : '+e.error);
+ rec.onend=()=>{$('mic').className='';if(state==='écoute')setState('prêt')};
+ rec.onresult=e=>{const r=e.results[e.results.length-1];$('q').value=r[0].transcript;if(r.isFinal)ask()};
+ rec.start()};
+</script></body></html>
