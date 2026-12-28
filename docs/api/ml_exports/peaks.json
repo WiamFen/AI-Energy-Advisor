@@ -1,0 +1,2589 @@
+{
+  "description": "Pic de consommation de chaque jour du test : réel vs prévu",
+  "summary": {
+    "days": 215,
+    "pct_days_peak_hour_within_1h": 34.0
+  },
+  "days": [
+    {
+      "date": "2010-04-25",
+      "actual_peak": {
+        "time": "01:00",
+        "kw": 2.761
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.443
+      },
+      "peak_hour_error_h": 20
+    },
+    {
+      "date": "2010-04-26",
+      "actual_peak": {
+        "time": "22:00",
+        "kw": 2.184
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 0.748
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-04-27",
+      "actual_peak": {
+        "time": "08:00",
+        "kw": 2.263
+      },
+      "predicted_peak": {
+        "time": "08:00",
+        "kw": 1.123
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-04-28",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 1.829
+      },
+      "predicted_peak": {
+        "time": "09:00",
+        "kw": 1.196
+      },
+      "peak_hour_error_h": 11
+    },
+    {
+      "date": "2010-04-29",
+      "actual_peak": {
+        "time": "09:00",
+        "kw": 1.832
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.309
+      },
+      "peak_hour_error_h": 11
+    },
+    {
+      "date": "2010-04-30",
+      "actual_peak": {
+        "time": "17:00",
+        "kw": 2.844
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.216
+      },
+      "peak_hour_error_h": 3
+    },
+    {
+      "date": "2010-05-01",
+      "actual_peak": {
+        "time": "11:00",
+        "kw": 2.611
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 0.827
+      },
+      "peak_hour_error_h": 10
+    },
+    {
+      "date": "2010-05-02",
+      "actual_peak": {
+        "time": "19:00",
+        "kw": 3.774
+      },
+      "predicted_peak": {
+        "time": "00:00",
+        "kw": 1.081
+      },
+      "peak_hour_error_h": 19
+    },
+    {
+      "date": "2010-05-03",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 2.644
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.04
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-05-04",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 1.979
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.234
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-05-05",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 3.125
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.173
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-05-06",
+      "actual_peak": {
+        "time": "19:00",
+        "kw": 1.818
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.128
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-05-07",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 2.3
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.169
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-05-08",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 3.273
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.546
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-05-09",
+      "actual_peak": {
+        "time": "10:00",
+        "kw": 2.589
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.566
+      },
+      "peak_hour_error_h": 11
+    },
+    {
+      "date": "2010-05-10",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 2.916
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.711
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-05-11",
+      "actual_peak": {
+        "time": "08:00",
+        "kw": 2.243
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.935
+      },
+      "peak_hour_error_h": 12
+    },
+    {
+      "date": "2010-05-12",
+      "actual_peak": {
+        "time": "17:00",
+        "kw": 3.076
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.07
+      },
+      "peak_hour_error_h": 3
+    },
+    {
+      "date": "2010-05-13",
+      "actual_peak": {
+        "time": "18:00",
+        "kw": 2.979
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.088
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-05-14",
+      "actual_peak": {
+        "time": "09:00",
+        "kw": 2.398
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.183
+      },
+      "peak_hour_error_h": 11
+    },
+    {
+      "date": "2010-05-15",
+      "actual_peak": {
+        "time": "23:00",
+        "kw": 3.82
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.669
+      },
+      "peak_hour_error_h": 3
+    },
+    {
+      "date": "2010-05-16",
+      "actual_peak": {
+        "time": "14:00",
+        "kw": 3.486
+      },
+      "predicted_peak": {
+        "time": "00:00",
+        "kw": 2.328
+      },
+      "peak_hour_error_h": 14
+    },
+    {
+      "date": "2010-05-17",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 1.967
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.944
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-05-18",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 1.986
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.955
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-05-19",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 2.32
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.06
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-05-20",
+      "actual_peak": {
+        "time": "08:00",
+        "kw": 1.784
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.053
+      },
+      "peak_hour_error_h": 12
+    },
+    {
+      "date": "2010-05-21",
+      "actual_peak": {
+        "time": "08:00",
+        "kw": 2.099
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.82
+      },
+      "peak_hour_error_h": 12
+    },
+    {
+      "date": "2010-05-22",
+      "actual_peak": {
+        "time": "11:00",
+        "kw": 2.978
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.962
+      },
+      "peak_hour_error_h": 9
+    },
+    {
+      "date": "2010-05-23",
+      "actual_peak": {
+        "time": "09:00",
+        "kw": 2.038
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.142
+      },
+      "peak_hour_error_h": 11
+    },
+    {
+      "date": "2010-05-24",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 2.447
+      },
+      "predicted_peak": {
+        "time": "09:00",
+        "kw": 1.541
+      },
+      "peak_hour_error_h": 12
+    },
+    {
+      "date": "2010-05-25",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 1.924
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.78
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-05-26",
+      "actual_peak": {
+        "time": "19:00",
+        "kw": 2.69
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.904
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-05-27",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 1.889
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.034
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-05-28",
+      "actual_peak": {
+        "time": "09:00",
+        "kw": 1.81
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.897
+      },
+      "peak_hour_error_h": 11
+    },
+    {
+      "date": "2010-05-29",
+      "actual_peak": {
+        "time": "18:00",
+        "kw": 3.412
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.751
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-05-30",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 3.004
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.17
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-05-31",
+      "actual_peak": {
+        "time": "08:00",
+        "kw": 1.833
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.073
+      },
+      "peak_hour_error_h": 12
+    },
+    {
+      "date": "2010-06-01",
+      "actual_peak": {
+        "time": "09:00",
+        "kw": 1.997
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.017
+      },
+      "peak_hour_error_h": 11
+    },
+    {
+      "date": "2010-06-02",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 1.742
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.787
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-06-03",
+      "actual_peak": {
+        "time": "13:00",
+        "kw": 2.305
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.666
+      },
+      "peak_hour_error_h": 7
+    },
+    {
+      "date": "2010-06-04",
+      "actual_peak": {
+        "time": "09:00",
+        "kw": 1.848
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.625
+      },
+      "peak_hour_error_h": 11
+    },
+    {
+      "date": "2010-06-05",
+      "actual_peak": {
+        "time": "23:00",
+        "kw": 3.248
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.603
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-06-06",
+      "actual_peak": {
+        "time": "00:00",
+        "kw": 2.773
+      },
+      "predicted_peak": {
+        "time": "00:00",
+        "kw": 2.003
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-06-07",
+      "actual_peak": {
+        "time": "09:00",
+        "kw": 1.89
+      },
+      "predicted_peak": {
+        "time": "09:00",
+        "kw": 1.43
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-06-08",
+      "actual_peak": {
+        "time": "08:00",
+        "kw": 2.21
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.479
+      },
+      "peak_hour_error_h": 12
+    },
+    {
+      "date": "2010-06-09",
+      "actual_peak": {
+        "time": "13:00",
+        "kw": 2.412
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.727
+      },
+      "peak_hour_error_h": 7
+    },
+    {
+      "date": "2010-06-10",
+      "actual_peak": {
+        "time": "08:00",
+        "kw": 1.792
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.884
+      },
+      "peak_hour_error_h": 12
+    },
+    {
+      "date": "2010-06-11",
+      "actual_peak": {
+        "time": "08:00",
+        "kw": 2.014
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.821
+      },
+      "peak_hour_error_h": 12
+    },
+    {
+      "date": "2010-06-12",
+      "actual_peak": {
+        "time": "19:00",
+        "kw": 2.519
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.994
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-06-13",
+      "actual_peak": {
+        "time": "10:00",
+        "kw": 2.933
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 2.049
+      },
+      "peak_hour_error_h": 11
+    },
+    {
+      "date": "2010-06-14",
+      "actual_peak": {
+        "time": "12:00",
+        "kw": 1.871
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.848
+      },
+      "peak_hour_error_h": 8
+    },
+    {
+      "date": "2010-06-15",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 1.618
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.809
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-06-16",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 2.254
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.752
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-06-17",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 1.756
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.727
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-06-18",
+      "actual_peak": {
+        "time": "08:00",
+        "kw": 1.922
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.608
+      },
+      "peak_hour_error_h": 12
+    },
+    {
+      "date": "2010-06-19",
+      "actual_peak": {
+        "time": "22:00",
+        "kw": 2.408
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.681
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-06-20",
+      "actual_peak": {
+        "time": "19:00",
+        "kw": 3.055
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.37
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-06-21",
+      "actual_peak": {
+        "time": "18:00",
+        "kw": 2.516
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.666
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-06-22",
+      "actual_peak": {
+        "time": "22:00",
+        "kw": 2.21
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.021
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-06-23",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 3.941
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.014
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-06-24",
+      "actual_peak": {
+        "time": "22:00",
+        "kw": 1.817
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.133
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-06-25",
+      "actual_peak": {
+        "time": "12:00",
+        "kw": 1.961
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.948
+      },
+      "peak_hour_error_h": 8
+    },
+    {
+      "date": "2010-06-26",
+      "actual_peak": {
+        "time": "10:00",
+        "kw": 1.839
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.75
+      },
+      "peak_hour_error_h": 11
+    },
+    {
+      "date": "2010-06-27",
+      "actual_peak": {
+        "time": "22:00",
+        "kw": 2.067
+      },
+      "predicted_peak": {
+        "time": "10:00",
+        "kw": 0.799
+      },
+      "peak_hour_error_h": 12
+    },
+    {
+      "date": "2010-06-28",
+      "actual_peak": {
+        "time": "23:00",
+        "kw": 2.102
+      },
+      "predicted_peak": {
+        "time": "10:00",
+        "kw": 0.906
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-06-29",
+      "actual_peak": {
+        "time": "22:00",
+        "kw": 2.319
+      },
+      "predicted_peak": {
+        "time": "09:00",
+        "kw": 1.507
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-06-30",
+      "actual_peak": {
+        "time": "23:00",
+        "kw": 2.067
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.746
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-07-01",
+      "actual_peak": {
+        "time": "00:00",
+        "kw": 3.329
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.674
+      },
+      "peak_hour_error_h": 20
+    },
+    {
+      "date": "2010-07-02",
+      "actual_peak": {
+        "time": "03:00",
+        "kw": 1.612
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.311
+      },
+      "peak_hour_error_h": 17
+    },
+    {
+      "date": "2010-07-03",
+      "actual_peak": {
+        "time": "23:00",
+        "kw": 1.887
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.045
+      },
+      "peak_hour_error_h": 3
+    },
+    {
+      "date": "2010-07-04",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.219
+      },
+      "predicted_peak": {
+        "time": "00:00",
+        "kw": 1.339
+      },
+      "peak_hour_error_h": 7
+    },
+    {
+      "date": "2010-07-05",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 1.871
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 0.736
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-07-06",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 1.531
+      },
+      "predicted_peak": {
+        "time": "09:00",
+        "kw": 1.173
+      },
+      "peak_hour_error_h": 11
+    },
+    {
+      "date": "2010-07-07",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 1.461
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.399
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-07-08",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 1.954
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.152
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-07-09",
+      "actual_peak": {
+        "time": "22:00",
+        "kw": 1.465
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.206
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-07-10",
+      "actual_peak": {
+        "time": "14:00",
+        "kw": 2.083
+      },
+      "predicted_peak": {
+        "time": "00:00",
+        "kw": 0.963
+      },
+      "peak_hour_error_h": 14
+    },
+    {
+      "date": "2010-07-11",
+      "actual_peak": {
+        "time": "23:00",
+        "kw": 2.595
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 0.782
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-07-12",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 1.998
+      },
+      "predicted_peak": {
+        "time": "00:00",
+        "kw": 1.723
+      },
+      "peak_hour_error_h": 21
+    },
+    {
+      "date": "2010-07-13",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 2.114
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.314
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-07-14",
+      "actual_peak": {
+        "time": "23:00",
+        "kw": 3.129
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.658
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-07-15",
+      "actual_peak": {
+        "time": "00:00",
+        "kw": 2.553
+      },
+      "predicted_peak": {
+        "time": "00:00",
+        "kw": 1.735
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-07-16",
+      "actual_peak": {
+        "time": "15:00",
+        "kw": 1.384
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.463
+      },
+      "peak_hour_error_h": 6
+    },
+    {
+      "date": "2010-07-17",
+      "actual_peak": {
+        "time": "10:00",
+        "kw": 1.393
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 0.937
+      },
+      "peak_hour_error_h": 11
+    },
+    {
+      "date": "2010-07-18",
+      "actual_peak": {
+        "time": "23:00",
+        "kw": 1.482
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 0.643
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-07-19",
+      "actual_peak": {
+        "time": "19:00",
+        "kw": 1.403
+      },
+      "predicted_peak": {
+        "time": "00:00",
+        "kw": 1.046
+      },
+      "peak_hour_error_h": 19
+    },
+    {
+      "date": "2010-07-20",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 1.618
+      },
+      "predicted_peak": {
+        "time": "19:00",
+        "kw": 0.882
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-07-21",
+      "actual_peak": {
+        "time": "23:00",
+        "kw": 2.878
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 0.941
+      },
+      "peak_hour_error_h": 3
+    },
+    {
+      "date": "2010-07-22",
+      "actual_peak": {
+        "time": "00:00",
+        "kw": 2.675
+      },
+      "predicted_peak": {
+        "time": "00:00",
+        "kw": 1.745
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-07-23",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 1.651
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 0.751
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-07-24",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 1.754
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 0.903
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-07-25",
+      "actual_peak": {
+        "time": "23:00",
+        "kw": 2.831
+      },
+      "predicted_peak": {
+        "time": "00:00",
+        "kw": 0.874
+      },
+      "peak_hour_error_h": 23
+    },
+    {
+      "date": "2010-07-26",
+      "actual_peak": {
+        "time": "22:00",
+        "kw": 2.091
+      },
+      "predicted_peak": {
+        "time": "00:00",
+        "kw": 1.736
+      },
+      "peak_hour_error_h": 22
+    },
+    {
+      "date": "2010-07-27",
+      "actual_peak": {
+        "time": "00:00",
+        "kw": 1.646
+      },
+      "predicted_peak": {
+        "time": "00:00",
+        "kw": 1.238
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-07-28",
+      "actual_peak": {
+        "time": "00:00",
+        "kw": 1.69
+      },
+      "predicted_peak": {
+        "time": "10:00",
+        "kw": 1.049
+      },
+      "peak_hour_error_h": 10
+    },
+    {
+      "date": "2010-07-29",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 1.234
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 0.929
+      },
+      "peak_hour_error_h": 14
+    },
+    {
+      "date": "2010-07-30",
+      "actual_peak": {
+        "time": "17:00",
+        "kw": 1.205
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 0.689
+      },
+      "peak_hour_error_h": 3
+    },
+    {
+      "date": "2010-07-31",
+      "actual_peak": {
+        "time": "05:00",
+        "kw": 1.005
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 0.509
+      },
+      "peak_hour_error_h": 15
+    },
+    {
+      "date": "2010-08-01",
+      "actual_peak": {
+        "time": "05:00",
+        "kw": 0.94
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 0.394
+      },
+      "peak_hour_error_h": 16
+    },
+    {
+      "date": "2010-08-02",
+      "actual_peak": {
+        "time": "05:00",
+        "kw": 0.86
+      },
+      "predicted_peak": {
+        "time": "18:00",
+        "kw": 0.366
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-08-03",
+      "actual_peak": {
+        "time": "16:00",
+        "kw": 1.361
+      },
+      "predicted_peak": {
+        "time": "18:00",
+        "kw": 0.428
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-08-04",
+      "actual_peak": {
+        "time": "04:00",
+        "kw": 1.155
+      },
+      "predicted_peak": {
+        "time": "17:00",
+        "kw": 0.483
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-08-05",
+      "actual_peak": {
+        "time": "15:00",
+        "kw": 0.967
+      },
+      "predicted_peak": {
+        "time": "17:00",
+        "kw": 0.428
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-08-06",
+      "actual_peak": {
+        "time": "03:00",
+        "kw": 1.226
+      },
+      "predicted_peak": {
+        "time": "17:00",
+        "kw": 0.364
+      },
+      "peak_hour_error_h": 14
+    },
+    {
+      "date": "2010-08-07",
+      "actual_peak": {
+        "time": "02:00",
+        "kw": 0.913
+      },
+      "predicted_peak": {
+        "time": "18:00",
+        "kw": 0.355
+      },
+      "peak_hour_error_h": 16
+    },
+    {
+      "date": "2010-08-08",
+      "actual_peak": {
+        "time": "02:00",
+        "kw": 1.183
+      },
+      "predicted_peak": {
+        "time": "12:00",
+        "kw": 0.355
+      },
+      "peak_hour_error_h": 10
+    },
+    {
+      "date": "2010-08-09",
+      "actual_peak": {
+        "time": "13:00",
+        "kw": 1.096
+      },
+      "predicted_peak": {
+        "time": "12:00",
+        "kw": 0.353
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-08-10",
+      "actual_peak": {
+        "time": "01:00",
+        "kw": 1.249
+      },
+      "predicted_peak": {
+        "time": "22:00",
+        "kw": 0.402
+      },
+      "peak_hour_error_h": 21
+    },
+    {
+      "date": "2010-08-11",
+      "actual_peak": {
+        "time": "01:00",
+        "kw": 1.135
+      },
+      "predicted_peak": {
+        "time": "22:00",
+        "kw": 0.439
+      },
+      "peak_hour_error_h": 21
+    },
+    {
+      "date": "2010-08-12",
+      "actual_peak": {
+        "time": "01:00",
+        "kw": 0.941
+      },
+      "predicted_peak": {
+        "time": "23:00",
+        "kw": 0.401
+      },
+      "peak_hour_error_h": 22
+    },
+    {
+      "date": "2010-08-13",
+      "actual_peak": {
+        "time": "12:00",
+        "kw": 1.169
+      },
+      "predicted_peak": {
+        "time": "11:00",
+        "kw": 0.34
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-08-14",
+      "actual_peak": {
+        "time": "00:00",
+        "kw": 1.158
+      },
+      "predicted_peak": {
+        "time": "00:00",
+        "kw": 0.377
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-08-15",
+      "actual_peak": {
+        "time": "18:00",
+        "kw": 2.177
+      },
+      "predicted_peak": {
+        "time": "00:00",
+        "kw": 0.709
+      },
+      "peak_hour_error_h": 18
+    },
+    {
+      "date": "2010-08-16",
+      "actual_peak": {
+        "time": "22:00",
+        "kw": 1.552
+      },
+      "predicted_peak": {
+        "time": "09:00",
+        "kw": 0.724
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-08-17",
+      "actual_peak": {
+        "time": "09:00",
+        "kw": 1.897
+      },
+      "predicted_peak": {
+        "time": "09:00",
+        "kw": 1.237
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-08-18",
+      "actual_peak": {
+        "time": "00:00",
+        "kw": 0.884
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.311
+      },
+      "peak_hour_error_h": 21
+    },
+    {
+      "date": "2010-08-19",
+      "actual_peak": {
+        "time": "22:00",
+        "kw": 1.348
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.245
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-08-20",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 1.705
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.155
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-08-21",
+      "actual_peak": {
+        "time": "19:00",
+        "kw": 2.043
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.528
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-08-22",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 2.141
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.682
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-08-23",
+      "actual_peak": {
+        "time": "08:00",
+        "kw": 1.459
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.774
+      },
+      "peak_hour_error_h": 12
+    },
+    {
+      "date": "2010-08-24",
+      "actual_peak": {
+        "time": "08:00",
+        "kw": 1.422
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.306
+      },
+      "peak_hour_error_h": 12
+    },
+    {
+      "date": "2010-08-25",
+      "actual_peak": {
+        "time": "08:00",
+        "kw": 1.839
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.1
+      },
+      "peak_hour_error_h": 12
+    },
+    {
+      "date": "2010-08-26",
+      "actual_peak": {
+        "time": "08:00",
+        "kw": 1.406
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.171
+      },
+      "peak_hour_error_h": 12
+    },
+    {
+      "date": "2010-08-27",
+      "actual_peak": {
+        "time": "19:00",
+        "kw": 3.053
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 0.966
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-08-28",
+      "actual_peak": {
+        "time": "12:00",
+        "kw": 2.592
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.537
+      },
+      "peak_hour_error_h": 8
+    },
+    {
+      "date": "2010-08-29",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 3.234
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.093
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-08-30",
+      "actual_peak": {
+        "time": "14:00",
+        "kw": 2.417
+      },
+      "predicted_peak": {
+        "time": "08:00",
+        "kw": 1.453
+      },
+      "peak_hour_error_h": 6
+    },
+    {
+      "date": "2010-08-31",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 1.819
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.694
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-09-01",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 2.537
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.867
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-09-02",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 2.406
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.833
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-09-03",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 2.306
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.895
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-09-04",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 2.519
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.896
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-09-05",
+      "actual_peak": {
+        "time": "15:00",
+        "kw": 2.222
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.896
+      },
+      "peak_hour_error_h": 6
+    },
+    {
+      "date": "2010-09-06",
+      "actual_peak": {
+        "time": "17:00",
+        "kw": 2.498
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.489
+      },
+      "peak_hour_error_h": 3
+    },
+    {
+      "date": "2010-09-07",
+      "actual_peak": {
+        "time": "19:00",
+        "kw": 2.761
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.837
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-09-08",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 2.801
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.055
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-09-09",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 2.647
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.983
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-09-10",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 2.379
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.021
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-09-11",
+      "actual_peak": {
+        "time": "23:00",
+        "kw": 1.951
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.846
+      },
+      "peak_hour_error_h": 3
+    },
+    {
+      "date": "2010-09-12",
+      "actual_peak": {
+        "time": "02:00",
+        "kw": 2.274
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.491
+      },
+      "peak_hour_error_h": 19
+    },
+    {
+      "date": "2010-09-13",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 1.909
+      },
+      "predicted_peak": {
+        "time": "09:00",
+        "kw": 1.124
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-09-14",
+      "actual_peak": {
+        "time": "09:00",
+        "kw": 2.193
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.48
+      },
+      "peak_hour_error_h": 11
+    },
+    {
+      "date": "2010-09-15",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.018
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.856
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-09-16",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 2.984
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.514
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-09-17",
+      "actual_peak": {
+        "time": "16:00",
+        "kw": 2.964
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.811
+      },
+      "peak_hour_error_h": 4
+    },
+    {
+      "date": "2010-09-18",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 1.804
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.974
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-09-19",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 2.344
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.557
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-09-20",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 2.598
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.252
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-09-21",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 2.071
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.875
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-09-22",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 2.139
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.869
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-09-23",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.555
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.002
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-09-24",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 2.248
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.926
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-09-25",
+      "actual_peak": {
+        "time": "01:00",
+        "kw": 0.949
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.17
+      },
+      "peak_hour_error_h": 19
+    },
+    {
+      "date": "2010-09-26",
+      "actual_peak": {
+        "time": "23:00",
+        "kw": 1.219
+      },
+      "predicted_peak": {
+        "time": "10:00",
+        "kw": 0.733
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-09-27",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 1.908
+      },
+      "predicted_peak": {
+        "time": "09:00",
+        "kw": 0.995
+      },
+      "peak_hour_error_h": 12
+    },
+    {
+      "date": "2010-09-28",
+      "actual_peak": {
+        "time": "19:00",
+        "kw": 2.197
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.713
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-09-29",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.493
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.07
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-09-30",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.638
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.007
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-10-01",
+      "actual_peak": {
+        "time": "12:00",
+        "kw": 2.449
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.907
+      },
+      "peak_hour_error_h": 8
+    },
+    {
+      "date": "2010-10-02",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 3.94
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.131
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-10-03",
+      "actual_peak": {
+        "time": "11:00",
+        "kw": 3.395
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 2.034
+      },
+      "peak_hour_error_h": 10
+    },
+    {
+      "date": "2010-10-04",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 3.04
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.039
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-10-05",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 2.655
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.494
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-10-06",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.597
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.464
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-10-07",
+      "actual_peak": {
+        "time": "12:00",
+        "kw": 2.74
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.026
+      },
+      "peak_hour_error_h": 8
+    },
+    {
+      "date": "2010-10-08",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.505
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.277
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-10-09",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.27
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.673
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-10-10",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 3.901
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.924
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-10-11",
+      "actual_peak": {
+        "time": "19:00",
+        "kw": 3.093
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.155
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-10-12",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.52
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.337
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-10-13",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.844
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.496
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-10-14",
+      "actual_peak": {
+        "time": "19:00",
+        "kw": 4.118
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.38
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-10-15",
+      "actual_peak": {
+        "time": "12:00",
+        "kw": 2.066
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.518
+      },
+      "peak_hour_error_h": 8
+    },
+    {
+      "date": "2010-10-16",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.144
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.835
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-10-17",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 2.454
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 0.887
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-10-18",
+      "actual_peak": {
+        "time": "12:00",
+        "kw": 3.836
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 0.977
+      },
+      "peak_hour_error_h": 8
+    },
+    {
+      "date": "2010-10-19",
+      "actual_peak": {
+        "time": "18:00",
+        "kw": 3.538
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.237
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-10-20",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.866
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.667
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-10-21",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 2.582
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.509
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-10-22",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.459
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.293
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-10-23",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 3.308
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.633
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-10-24",
+      "actual_peak": {
+        "time": "14:00",
+        "kw": 3.734
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.505
+      },
+      "peak_hour_error_h": 6
+    },
+    {
+      "date": "2010-10-25",
+      "actual_peak": {
+        "time": "08:00",
+        "kw": 2.157
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.288
+      },
+      "peak_hour_error_h": 12
+    },
+    {
+      "date": "2010-10-26",
+      "actual_peak": {
+        "time": "11:00",
+        "kw": 3.01
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.938
+      },
+      "peak_hour_error_h": 9
+    },
+    {
+      "date": "2010-10-27",
+      "actual_peak": {
+        "time": "11:00",
+        "kw": 2.589
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.588
+      },
+      "peak_hour_error_h": 9
+    },
+    {
+      "date": "2010-10-28",
+      "actual_peak": {
+        "time": "19:00",
+        "kw": 2.424
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.56
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-10-29",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 1.641
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 1.551
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-10-30",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 3.313
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.332
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-10-31",
+      "actual_peak": {
+        "time": "05:00",
+        "kw": 2.91
+      },
+      "predicted_peak": {
+        "time": "00:00",
+        "kw": 1.851
+      },
+      "peak_hour_error_h": 5
+    },
+    {
+      "date": "2010-11-01",
+      "actual_peak": {
+        "time": "13:00",
+        "kw": 1.874
+      },
+      "predicted_peak": {
+        "time": "00:00",
+        "kw": 1.353
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-11-02",
+      "actual_peak": {
+        "time": "23:00",
+        "kw": 2.286
+      },
+      "predicted_peak": {
+        "time": "09:00",
+        "kw": 1.139
+      },
+      "peak_hour_error_h": 14
+    },
+    {
+      "date": "2010-11-03",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 3.143
+      },
+      "predicted_peak": {
+        "time": "00:00",
+        "kw": 1.384
+      },
+      "peak_hour_error_h": 21
+    },
+    {
+      "date": "2010-11-04",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 4.463
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.697
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-11-05",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.762
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.155
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-11-06",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.61
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.553
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-11-07",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 2.108
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.104
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-11-08",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 2.65
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.094
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-11-09",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 3.787
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.454
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-11-10",
+      "actual_peak": {
+        "time": "10:00",
+        "kw": 3.372
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.656
+      },
+      "peak_hour_error_h": 10
+    },
+    {
+      "date": "2010-11-11",
+      "actual_peak": {
+        "time": "15:00",
+        "kw": 2.89
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.384
+      },
+      "peak_hour_error_h": 5
+    },
+    {
+      "date": "2010-11-12",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.694
+      },
+      "predicted_peak": {
+        "time": "19:00",
+        "kw": 2.531
+      },
+      "peak_hour_error_h": 12
+    },
+    {
+      "date": "2010-11-13",
+      "actual_peak": {
+        "time": "16:00",
+        "kw": 3.221
+      },
+      "predicted_peak": {
+        "time": "19:00",
+        "kw": 3.012
+      },
+      "peak_hour_error_h": 3
+    },
+    {
+      "date": "2010-11-14",
+      "actual_peak": {
+        "time": "15:00",
+        "kw": 4.157
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.381
+      },
+      "peak_hour_error_h": 5
+    },
+    {
+      "date": "2010-11-15",
+      "actual_peak": {
+        "time": "12:00",
+        "kw": 3.321
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.156
+      },
+      "peak_hour_error_h": 8
+    },
+    {
+      "date": "2010-11-16",
+      "actual_peak": {
+        "time": "21:00",
+        "kw": 2.53
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.515
+      },
+      "peak_hour_error_h": 1
+    },
+    {
+      "date": "2010-11-17",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.757
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.648
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-11-18",
+      "actual_peak": {
+        "time": "18:00",
+        "kw": 2.728
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.56
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-11-19",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.203
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.688
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-11-20",
+      "actual_peak": {
+        "time": "18:00",
+        "kw": 5.627
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.794
+      },
+      "peak_hour_error_h": 2
+    },
+    {
+      "date": "2010-11-21",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.071
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.467
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-11-22",
+      "actual_peak": {
+        "time": "18:00",
+        "kw": 3.168
+      },
+      "predicted_peak": {
+        "time": "21:00",
+        "kw": 1.215
+      },
+      "peak_hour_error_h": 3
+    },
+    {
+      "date": "2010-11-23",
+      "actual_peak": {
+        "time": "20:00",
+        "kw": 2.637
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.113
+      },
+      "peak_hour_error_h": 0
+    },
+    {
+      "date": "2010-11-24",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.85
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.373
+      },
+      "peak_hour_error_h": 13
+    },
+    {
+      "date": "2010-11-25",
+      "actual_peak": {
+        "time": "07:00",
+        "kw": 2.627
+      },
+      "predicted_peak": {
+        "time": "20:00",
+        "kw": 2.394
+      },
+      "peak_hour_error_h": 13
+    }
+  ]
+}
