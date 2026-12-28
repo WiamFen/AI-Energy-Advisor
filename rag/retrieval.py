@@ -70,9 +70,13 @@ def rechercher(question, k=5):
             "Le nombre de vecteurs ne correspond pas au nombre de passages."
         )
 
-    # 1. Recherche vectorielle
-    vecteur_question = embeddings.encoder_question(question)
-    scores_vectoriels = vecteurs @ vecteur_question
+    # 1. Recherche vectorielle (si sentence-transformers est disponible)
+    try:
+        vecteur_question = embeddings.encoder_question(question)
+        scores_vectoriels = vecteurs @ vecteur_question
+    except Exception as erreur:
+        print("Embeddings indisponibles, recherche BM25 seule :", erreur)
+        scores_vectoriels = None
 
     # 2. Recherche lexicale BM25
     corpus = [tokeniser(p["text"]) for p in passages]
@@ -83,10 +87,6 @@ def rechercher(question, k=5):
     # 3. Récupérer les meilleurs candidats des deux méthodes
     nombre_candidats = min(20, len(passages))
 
-    classement_vectoriel = np.argsort(scores_vectoriels)[::-1][
-        :nombre_candidats
-    ]
-
     classement_bm25 = np.argsort(scores_bm25)[::-1][
         :nombre_candidats
     ]
@@ -94,11 +94,16 @@ def rechercher(question, k=5):
     # 4. Fusion des classements avec Reciprocal Rank Fusion
     scores_fusion = {}
 
-    for rang, indice in enumerate(classement_vectoriel, start=1):
-        scores_fusion[int(indice)] = (
-            scores_fusion.get(int(indice), 0)
-            + 1 / (60 + rang)
-        )
+    if scores_vectoriels is not None:
+        classement_vectoriel = np.argsort(scores_vectoriels)[::-1][
+            :nombre_candidats
+        ]
+
+        for rang, indice in enumerate(classement_vectoriel, start=1):
+            scores_fusion[int(indice)] = (
+                scores_fusion.get(int(indice), 0)
+                + 1 / (60 + rang)
+            )
 
     for rang, indice in enumerate(classement_bm25, start=1):
         scores_fusion[int(indice)] = (
@@ -119,7 +124,11 @@ def rechercher(question, k=5):
         resultat = passages[indice].copy()
 
         resultat["score"] = float(scores_fusion[indice])
-        resultat["score_vectoriel"] = float(scores_vectoriels[indice])
+        resultat["score_vectoriel"] = (
+            float(scores_vectoriels[indice])
+            if scores_vectoriels is not None
+            else None
+        )
         resultat["score_bm25"] = float(scores_bm25[indice])
 
         resultats.append(resultat)

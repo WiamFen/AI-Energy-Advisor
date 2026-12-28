@@ -5,8 +5,6 @@ import json
 import re
 from pathlib import Path
 
-from pypdf import PdfReader
-
 BASE = Path(__file__).parent / "documents"
 RAW = BASE / "raw"
 PROCESSED = BASE / "processed"
@@ -40,6 +38,7 @@ def charger_documents(dossier=RAW):
 
         try:
             if ext == ".pdf":
+                from pypdf import PdfReader
                 lecteur = PdfReader(chemin)
                 textes = [
                     page.extract_text() or ""

@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tester la prédiction — Denise</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#070d1a;--panel:rgba(17,28,52,.86);--line:rgba(148,163,184,.16);--line2:rgba(125,211,252,.35);
+  --text:#e8eefb;--muted:#93a4c3;--sky:#38bdf8;--sky2:#7dd3fc;--indigo:#818cf8;--mint:#34d399;--amber:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font:16px/1.55 'Segoe UI',system-ui,sans-serif;
+  background:radial-gradient(1000px 560px at 8% -10%,rgba(56,189,248,.16),transparent 60%),
+             radial-gradient(900px 520px at 100% 110%,rgba(129,140,248,.18),transparent 60%),var(--bg)}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 48px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.4px;
+  background:linear-gradient(90deg,#f1f5ff 10%,var(--sky2) 60%,var(--indigo) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:4px 0 0;color:var(--muted);font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(2,6,18,.35)}
+h2{margin:0 0 10px;font-size:16px;font-weight:600;color:#dbe6fb;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:4px;height:16px;border-radius:4px;background:linear-gradient(180deg,var(--sky),var(--indigo))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select,button,textarea{font:inherit}
+select{padding:10px 14px;border-radius:12px;color:var(--text);background:rgba(8,15,30,.75);border:1px solid var(--line);outline:none}
+button{padding:11px 18px;border:0;border-radius:12px;font-weight:600;cursor:pointer;color:#04121f;
+  background:linear-gradient(135deg,var(--sky2),var(--indigo));transition:filter .15s,transform .1s}
+button:hover{filter:brightness(1.08)}button:active{transform:translateY(1px)}button:disabled{opacity:.5;cursor:wait}
+button.ghost{color:var(--text);background:rgba(8,15,30,.7);border:1px solid var(--line2)}
+button.ghost:hover{border-color:var(--sky);background:rgba(56,189,248,.12)}
+textarea{width:100%;min-height:150px;margin-top:12px;padding:12px 14px;border-radius:12px;resize:vertical;
+  color:#cfe0fb;background:rgba(8,15,30,.75);border:1px solid var(--line);font:13px/1.5 Consolas,monospace;outline:none}
+textarea:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(56,189,248,.18)}
+textarea.flash{border-color:var(--mint);box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+.msg{font-size:14px;margin-top:10px;color:var(--muted)}
+.msg.err{color:#fecaca;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.35);padding:10px 12px;border-radius:10px}
+#kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+#kpi .card{padding:14px 16px;font-size:13px;color:var(--muted);position:relative;overflow:hidden}
+#kpi .card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--sky),var(--indigo))}
+#kpi b{display:block;margin-top:4px;font-size:24px;line-height:1.2;color:#f3f7ff;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+td:first-child,th:first-child{text-align:left}
+tbody tr:hover td{background:rgba(125,211,252,.05)}
+tr.peak td{background:rgba(251,191,36,.10)}
+tr.peak td:first-child{color:var(--amber);font-weight:600}
+.barre{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--sky),var(--indigo));min-width:3px}
+.barre.reel{background:linear-gradient(90deg,#34d399,#0ea5e9)}
+td.barcell{width:22%;min-width:120px}
+.two{display:grid;grid-template-columns:1fr;gap:16px}
+details{margin-top:12px;font-size:13px;color:var(--muted)}
+pre{overflow:auto;max-height:260px;padding:12px;border-radius:10px;background:rgba(8,15,30,.75);border:1px solid var(--line);color:#cfe0fb;font:12px/1.5 Consolas,monospace}
+.legende{display:flex;gap:16px;font-size:13px;color:var(--muted);margin:0 0 8px}
+.legende span{display:flex;align-items:center;gap:6px}
+.puce{display:inline-block;width:12px;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--sky),var(--indigo))}
+.puce.reel{background:linear-gradient(90deg,#34d399,#0ea5e9)}
+.scroll{overflow-x:auto}
+@media(min-width:760px){.two{grid-template-columns:1.15fr .85fr}}
+</style></head><body><main>
+<header>
+  <h1>Tester la prédiction de consommation</h1>
+  <p class="sub">Modèle GRU : il lit les <b>168 dernières heures</b> (7 jours, en kW) et prévoit les <b>24 heures suivantes</b> (le lendemain).</p>
+</header>
+
+<div class="card">
+  <h2>1. Choisir un exemple (ou modifier le JSON)</h2>
+  <div class="row">
+    <select id="case" aria-label="Exemple à charger">
+      <option value="last">Dernier jour du test : 25/11/2010 (comparé au réel)</option>
+      <option value="avatar">Exemple avatar_sample.json : 20–21/11/2010 (comparé au réel)</option>
+      <option value="next">Prochaine journée (après les dernières données)</option>
+    </select>
+    <button type="button" class="ghost" id="recharger">↻ Recharger l’exemple</button>
+    <button type="button" class="ghost" id="importer" title="Charger un fichier JSON d’historique">📂 Importer un JSON</button>
+    <input type="file" id="fichier" accept=".json,application/json" hidden>
+  </div>
+  <p class="hint">Le texte ci-dessous est ce qui est envoyé à <code>POST /ml/predict</code> :
+    <code>history_kw</code> = les 168 puissances horaires en kW (de la plus ancienne à la plus récente) et
+    <code>end_timestamp</code> = date et heure de la dernière valeur.</p>
+  <p class="hint">Import JSON accepté : soit directement la requête <code>{"history_kw": [...], "end_timestamp": "..."}</code>,
+    soit une série <code>{"timestamps": [...], "power_kw": [...]}</code> (ex. <code>docs/api/ml_exports/processed_sample_last7days.json</code>,
+    les 168 dernières heures sont gardées), soit une liste <code>[{"timestamp": "...", "power_kw": ...}, ...]</code>,
+    soit un JSON de résultat de test comme <code>avatar_sample.json</code> (<code>forecast_kw</code> + <code>actual_kw</code> :
+    l’historique des 168 h avant <code>end_timestamp</code> est retrouvé automatiquement pour refaire la prédiction et comparer au réel).</p>
+  <textarea id="corps" spellcheck="false" aria-label="Corps de la requête JSON"></textarea>
+  <div class="row" style="margin-top:12px">
+    <button type="button" id="lancer">▶ Lancer la prédiction</button>
+    <span id="etat" class="msg"></span>
+  </div>
+</div>
+
+<div id="resultat" hidden>
+  <div class="card" style="margin-bottom:16px">
+    <h2 id="titreRes">2. Résultat</h2>
+    <div id="kpi"></div>
+    <div class="msg err" id="erreur" hidden></div>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="ghost" id="telecharger" hidden>⬇ Télécharger rapport.json</button>
+    </div>
+  </div>
+  <div class="two" id="zoneTable">
+    <div class="card scroll">
+      <h2>Prévision heure par heure</h2>
+      <div class="legende" id="legende"></div>
+      <table id="tab">
+        <thead><tr><th>Heure</th><th>Prévu (kW)</th><th id="thReel" hidden>Réel (kW)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Réponse brute de l’API</h2>
+      <details open><summary>JSON renvoyé par /ml/predict</summary><pre id="brut"></pre></details>
+    </div>
+  </div>
+</div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let exemple = null;
+let dernierResultat = null;
+
+/* Convertit un fichier JSON importé en requête { history_kw, end_timestamp },
+   ou en { type:'resultat', end_timestamp, actual_kw } pour un JSON de résultat. */
+function moinsUneHeure(ts) {
+  const m = String(ts).match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?/);
+  if (!m) return null;
+  const dt = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0));
+  dt.setHours(dt.getHours() - 1);
+  const p = n => String(n).padStart(2, '0');
+  return `${dt.getFullYear()}-${p(dt.getMonth() + 1)}-${p(dt.getDate())}T${p(dt.getHours())}:${p(dt.getMinutes())}:${p(dt.getSeconds())}`;
+}
+
+function convertirJsonImport(d) {
+  if (!d || typeof d !== 'object') throw new Error('le fichier doit contenir un objet JSON');
+  // Format 1 : requête API { history_kw, end_timestamp }
+  if (Array.isArray(d.history_kw)) {
+    if (!d.end_timestamp) throw new Error('end_timestamp manquant');
+    const vals = d.history_kw.map(Number);
+    if (vals.some(v => !Number.isFinite(v))) throw new Error('history_kw doit contenir uniquement des nombres');
+    return { history_kw: vals, end_timestamp: String(d.end_timestamp), note: null };
+  }
+  // Enveloppes possibles : { consumption_data: [...] } ou { data: [...] }
+  if (!Array.isArray(d) && Array.isArray(d.consumption_data) && d.consumption_data.length) {
+    return convertirJsonImport(d.consumption_data);
+  }
+  if (!Array.isArray(d) && Array.isArray(d.data) && d.data.length && d.data[0] &&
+      typeof d.data[0] === 'object' && ('power_kw' in d.data[0] || 'power' in d.data[0])) {
+    return convertirJsonImport(d.data);
+  }
+  // Format 2 : série { timestamps: [...], power_kw: [...] } (ou dates / power)
+  let ts = null, vals = null;
+  if (Array.isArray(d.timestamps) && Array.isArray(d.power_kw)) { ts = d.timestamps; vals = d.power_kw; }
+  else if (Array.isArray(d.dates) && Array.isArray(d.power_kw)) { ts = d.dates; vals = d.power_kw; }
+  // Format 3 : liste d'enregistrements [{ timestamp, power_kw }, ...]
+  else if (Array.isArray(d) && d.length && d[0] && typeof d[0] === 'object' &&
+           ('power_kw' in d[0] || 'power' in d[0]) && ('timestamp' in d[0] || 'date' in d[0])) {
+    ts = d.map(r => r.timestamp ?? r.date);
+    vals = d.map(r => r.power_kw ?? r.power);
+  }
+  if (ts && vals) {
+    if (ts.length !== vals.length) throw new Error('timestamps et power_kw n’ont pas la même longueur');
+    if (!vals.length) throw new Error('aucune valeur dans le fichier');
+    const nombres = vals.map(Number);
+    if (nombres.some(v => !Number.isFinite(v))) throw new Error('les puissances doivent être des nombres');
+    const n = Math.min(vals.length, 168);
+    const fin = ts[ts.length - 1];
+    return {
+      history_kw: nombres.slice(-n),
+      end_timestamp: String(fin),
+      note: vals.length > 168 ? `${vals.length} valeurs dans le fichier : les 168 dernières sont utilisées` : null
+    };
+  }
+  // Format 4 : JSON de résultat de test { timestamps, forecast_kw, actual_kw?, end_timestamp }
+  // (ex. forecasting/docs/api/samples/avatar_sample.json) : pas d'historique dedans,
+  // on le retrouvera côté serveur à partir de end_timestamp.
+  if (Array.isArray(d.forecast_kw) && Array.isArray(d.timestamps)) {
+    if (!d.end_timestamp) throw new Error('end_timestamp manquant dans le JSON de résultat');
+    return { type: 'resultat', end_timestamp: String(d.end_timestamp),
+             actual_kw: Array.isArray(d.actual_kw) ? d.actual_kw.map(Number) : null };
+  }
+  // Format 5 : rapport de test multi-jours { days: [{ timestamps, actual_kw, predicted_kw }, ...] }
+  // (ex. docs/api/ml_exports/forecast_vs_actual_last7days.json) : on prend le dernier jour.
+  if (Array.isArray(d.days) && d.days.length) {
+    const last = d.days[d.days.length - 1];
+    if (last && Array.isArray(last.timestamps) && last.timestamps.length) {
+      const end = moinsUneHeure(last.timestamps[0]);
+      if (!end) throw new Error('timestamps du dernier jour illisibles');
+      return { type: 'resultat', end_timestamp: end,
+               actual_kw: Array.isArray(last.actual_kw) ? last.actual_kw.map(Number) : null };
+    }
+  }
+  throw new Error('format non reconnu. Attendu : {"history_kw": [...], "end_timestamp": "..."}, '
+    + '{"timestamps": [...], "power_kw": [...]}, [{"timestamp": "...", "power_kw": ...}, ...], '
+    + 'un résultat de test { "timestamps": [...], "forecast_kw": [...], "actual_kw": [...] } '
+    + 'ou un rapport { "days": [...] }.');
+}
+
+function formater(req) {
+  const vals = req.history_kw.map(v => String(v));
+  const lignes = [];
+  for (let i = 0; i < vals.length; i += 8) lignes.push('    ' + vals.slice(i, i + 8).join(', '));
+  return '{\n  "history_kw": [\n' + lignes.join(',\n') + '\n  ],\n  "end_timestamp": ' + JSON.stringify(req.end_timestamp) + '\n}';
+}
+
+function resetResultat() {
+  dernierResultat = null;
+  $('resultat').hidden = true; $('erreur').hidden = true; $('zoneTable').hidden = false;
+  $('kpi').innerHTML = ''; $('tab').tBodies[0].innerHTML = ''; $('brut').textContent = '';
+  $('telecharger').hidden = true;
+}
+
+/* Les données (exemple ou fichier importé) sont écrites dans le champ ;
+   on met le champ en évidence pour que l'utilisateur vérifie avant de lancer. */
+function ecrireDansChamp(req, message) {
+  resetResultat();
+  $('corps').value = formater(req);
+  $('etat').textContent = message;
+  $('corps').classList.add('flash');
+  setTimeout(() => $('corps').classList.remove('flash'), 1400);
+  $('corps').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  $('corps').focus({ preventScroll: true });
+}
+
+async function charger() {
+  $('etat').textContent = 'Chargement de l’exemple…';
+  try {
+    const r = await fetch('/ml/demo/request?case=' + encodeURIComponent($('case').value));
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    exemple = await r.json();
+    ecrireDansChamp(exemple.request, exemple.titre + ' — ' + exemple.request.history_kw.length +
+      ' valeurs écrites dans le champ. Vérifiez puis cliquez sur ▶ Lancer la prédiction.');
+  } catch (e) {
+    $('etat').textContent = 'Impossible de charger l’exemple : ' + e.message;
+  }
+}
+
+function fr(x, d = 2) { return Number(x).toFixed(d).replace('.', ','); }
+function heure(ts) { return String(ts).slice(11, 16); }
+
+function afficher(req, rep) {
+  const pred = rep.forecast_kw, ts = rep.timestamps;
+  const max = Math.max(...pred, ...(exemple.actual_kw || []), 0.01);
+  const ip = pred.indexOf(Math.max(...pred));
+  const cartes = [
+    ['Pointe prévue', fr(pred[ip]) + ' kW à ' + heure(ts[ip])],
+    ['Énergie prévue', fr(pred.reduce((a, b) => a + b, 0), 1) + ' kWh'],
+    ['Début de la prévision', heure(ts[0]) + ' (' + String(ts[0]).slice(0, 10) + ')'],
+    ['Fin de la prévision', heure(ts[ts.length - 1]) + ' (' + String(ts[ts.length - 1]).slice(0, 10) + ')']
+  ];
+  const reel = (exemple && Array.isArray(exemple.actual_kw) && exemple.actual_kw.length === pred.length &&
+    exemple.request && req.end_timestamp === exemple.request.end_timestamp) ? exemple.actual_kw : null;
+  if (reel) {
+    const ia = reel.indexOf(Math.max(...reel));
+    const mae = reel.reduce((s, v, i) => s + Math.abs(v - pred[i]), 0) / reel.length;
+    cartes.push(['Pointe réelle', fr(reel[ia]) + ' kW à ' + heure(ts[ia])]);
+    cartes.push(['Erreur moyenne (MAE)', fr(mae, 3) + ' kW']);
+  }
+  $('kpi').innerHTML = cartes.map(([l, v]) => `<div class="card">${l}<b>${v}</b></div>`).join('');
+  dernierResultat = { req, rep, reel };
+  $('telecharger').hidden = false;
+  $('titreRes').textContent = reel ? '2. Résultat — prévision comparée au réel' : '2. Résultat — prévision des 24 prochaines heures';
+  $('legende').innerHTML = '<span><i class="puce"></i>Prévision</span>' + (reel ? '<span><i class="puce reel"></i>Réel</span>' : '');
+  $('thReel').hidden = !reel;
+  $('tab').tBodies[0].innerHTML = pred.map((v, i) => {
+    const estPointe = i === ip;
+    const barres = `<div class="barre" style="width:${(v / max * 100).toFixed(1)}%"></div>` +
+      (reel ? `<div class="barre reel" style="width:${(reel[i] / max * 100).toFixed(1)}%;margin-top:3px"></div>` : '');
+    return `<tr class="${estPointe ? 'peak' : ''}"><td>${heure(ts[i])}</td><td>${fr(v)}</td>` +
+      (reel ? `<td>${fr(reel[i])}</td>` : '') + `<td class="barcell">${barres}</td></tr>`;
+  }).join('');
+  $('brut').textContent = JSON.stringify(rep, null, 2);
+}
+
+$('lancer').onclick = async () => {
+  let req;
+  try { req = JSON.parse($('corps').value); }
+  catch (e) {
+    $('resultat').hidden = false; $('erreur').hidden = false; $('erreur').textContent = 'JSON invalide : ' + e.message;
+    $('titreRes').textContent = '2. Résultat'; $('kpi').innerHTML = ''; $('zoneTable').hidden = true; $('telecharger').hidden = true;
+    dernierResultat = null;
+    return;
+  }
+  $('lancer').disabled = true; $('etat').textContent = 'Prédiction en cours…';
+  try {
+    const r = await fetch('/ml/predict', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(req) });
+    const o = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(typeof o.detail === 'string' ? o.detail : ('HTTP ' + r.status + (Array.isArray(o.detail) ? ' — ' + o.detail.map(d => (d.loc || []).join('.') + ' : ' + d.msg).join(' ; ') : '')));
+    $('resultat').hidden = false; $('erreur').hidden = true; $('zoneTable').hidden = false;
+    afficher(req, o);
+    $('etat').textContent = 'Prédiction reçue (' + o.forecast_kw.length + ' heures).';
+    $('resultat').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {
+    $('resultat').hidden = false; $('erreur').hidden = false; $('erreur').textContent = 'Erreur : ' + e.message;
+    $('titreRes').textContent = '2. Résultat'; $('kpi').innerHTML = ''; $('zoneTable').hidden = true;
+    $('telecharger').hidden = true; dernierResultat = null;
+    $('etat').textContent = '';
+  } finally { $('lancer').disabled = false; }
+};
+
+$('case').onchange = charger;
+$('recharger').onclick = charger;
+
+$('importer').onclick = () => $('fichier').click();
+$('fichier').onchange = async e => {
+  const f = e.target.files && e.target.files[0];
+  $('fichier').value = '';
+  if (!f) return;
+  try {
+    const conv = convertirJsonImport(JSON.parse(await f.text()));
+    if (conv.type === 'resultat') {
+      // JSON de résultat (prévision + réel) : on retrouve les 168 h d'historique avant end_timestamp.
+      const r = await fetch('/ml/demo/history?end_timestamp=' + encodeURIComponent(conv.end_timestamp));
+      const h = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        throw new Error('ce fichier est un résultat de test (prévision' + (conv.actual_kw ? ' + réel' : '') +
+          ') sans historique ; impossible de retrouver les 168 h avant ' + conv.end_timestamp +
+          (h.detail ? ' (' + h.detail + ')' : ''));
+      }
+      exemple = { case: 'sample', request: h.request, actual_kw: conv.actual_kw,
+                  titre: 'Fichier importé : ' + f.name };
+      ecrireDansChamp(h.request, 'Fichier résultat importé : ' + f.name + ' — ' +
+        h.request.history_kw.length + ' valeurs écrites dans le champ (fin ' + h.request.end_timestamp + ')' +
+        (conv.actual_kw ? ', comparaison avec le réel activée' : '') +
+        '. Vérifiez puis cliquez sur ▶ Lancer la prédiction.');
+      return;
+    }
+    exemple = { case: 'import', titre: 'Fichier importé : ' + f.name,
+                request: { history_kw: conv.history_kw, end_timestamp: conv.end_timestamp } };
+    ecrireDansChamp(exemple.request, 'Fichier importé : ' + f.name + ' — ' + conv.history_kw.length +
+      ' valeurs écrites dans le champ (fin ' + conv.end_timestamp + ')' +
+      (conv.note ? ' (' + conv.note + ')' : '') +
+      '. Vérifiez puis cliquez sur ▶ Lancer la prédiction.');
+  } catch (err) {
+    $('etat').textContent = 'Import impossible : ' + err.message + ' — le champ n’a pas été modifié.';
+  }
+};
+
+$('telecharger').onclick = () => {
+  if (!dernierResultat) return;
+  const { req, rep, reel } = dernierResultat;
+  const pred = rep.forecast_kw, ts = rep.timestamps;
+  const ip = pred.indexOf(Math.max(...pred));
+  const resume = {
+    debut: ts[0], fin: ts[ts.length - 1],
+    pointe_prevue: { timestamp: ts[ip], kw: pred[ip] },
+    energie_prevue_kwh: Number(pred.reduce((a, b) => a + b, 0).toFixed(2))
+  };
+  if (reel) {
+    const ia = reel.indexOf(Math.max(...reel));
+    resume.pointe_reelle = { timestamp: ts[ia], kw: reel[ia] };
+    resume.erreur_moyenne_kw = Number((reel.reduce((s, v, i) => s + Math.abs(v - pred[i]), 0) / reel.length).toFixed(3));
+  }
+  const rapport = {
+    title: 'Rapport de prévision de consommation',
+    genere_le: new Date().toISOString(),
+    modele: { type: 'GRU', fenetre_heures: 168, horizon_heures: 24 },
+    entree: { end_timestamp: req.end_timestamp, nb_valeurs: req.history_kw.length, history_kw: req.history_kw },
+    resume,
+    prevision: rep
+  };
+  const blob = new Blob([JSON.stringify(rapport, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'rapport.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+
+charger();
+</script></body></html>

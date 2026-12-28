@@ -1,0 +1,33 @@
+# Dépendances nécessaires pour l'API énergie + avatar + chat (/chat)
+fastapi>=0.110
+uvicorn>=0.29
+watchfiles>=0.21
+pydantic>=2.6
+requests>=2.31
+python-dotenv>=1.0
+numpy>=1.26
+pandas>=2.2
+rank-bm25>=0.2.2
+edge-tts>=7.0
+python-multipart>=0.0.9
+
+# Écoute de Denise (/stt) : transcription vocale locale Whisper (modèle small ~460 Mo,
+# téléchargé une seule fois au premier démarrage dans models/whisper/)
+faster-whisper>=1.1
+soundfile>=0.12
+
+# Tests (optionnel)
+pytest>=8.0
+
+# Prévision ML (/ml/predict, serveur main.py sur le port 8001)
+joblib>=1.3
+scikit-learn>=1.4
+h5py>=3.10
+# Optionnel : TensorFlow (sinon inférence NumPy automatique du GRU, recommandé)
+# tensorflow>=2.16
+
+# Optionnel : pipeline RAG complet (embeddings + reranker + PDF)
+# Non requis : un mode RAG léger (BM25 + LLM) fonctionne sans ces paquets.
+# sentence-transformers>=3.0
+# pypdf>=4.0
+# torch  (installé automatiquement avec sentence-transformers)

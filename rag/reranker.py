@@ -3,14 +3,14 @@
 
 from functools import lru_cache
 
-from sentence_transformers import CrossEncoder
-
 MODELE = "BAAI/bge-reranker-v2-m3"
 
 
 @lru_cache(maxsize=1)
 def charger_modele():
-    """Charge le reranker une seule fois."""
+    """Charge le reranker une seule fois (sentence-transformers optionnel)."""
+    from sentence_transformers import CrossEncoder
+
     print(f"Chargement du reranker : {MODELE}")
     return CrossEncoder(MODELE)
 

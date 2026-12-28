@@ -13,11 +13,15 @@ venv/
 
 # RAG data
 rag/vector_store/
-rag/documents/raw/
+rag/documents/raw/*
+!rag/documents/raw/guide-economies-energie.md
 rag/documents/processed/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Modèle Whisper local pour /stt (téléchargé au premier lancement, ~460 Mo)
+models/
 
 # IDE
 .vscode/

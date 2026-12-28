@@ -19,7 +19,7 @@ CONFIG = {
             "OLLAMA_URL",
             "http://localhost:11434/api/chat"
         ),
-        "modele": os.getenv("OLLAMA_MODEL", "llama3.2:3b"),
+        "modele": os.getenv("OLLAMA_MODEL", "llama3.2:latest"),
         "cle": None
     },
     "openrouter": {
@@ -38,6 +38,25 @@ CONFIG = {
         "cle": os.getenv("DEEPSEEK_API_KEY")
     }
 }
+
+
+def _parser_json(contenu):
+    """Extrait un objet JSON même si le modèle l'entoure de texte ou de ```."""
+    texte = contenu.strip()
+    if texte.startswith("```"):
+        texte = texte.strip("`")
+        if texte.lower().startswith("json"):
+            texte = texte[4:]
+        texte = texte.strip()
+
+    try:
+        return json.loads(texte)
+    except json.JSONDecodeError:
+        debut = texte.find("{")
+        fin = texte.rfind("}")
+        if debut != -1 and fin > debut:
+            return json.loads(texte[debut:fin + 1])
+        raise
 
 
 def generer(systeme, utilisateur, fournisseur=None):
@@ -86,7 +105,8 @@ def generer(systeme, utilisateur, fournisseur=None):
             "format": "json",
             "options": {
                 "temperature": 0.1,
-                "num_ctx": 8192
+                "num_ctx": 4096,
+                "num_predict": 350
             },
             "messages": messages
         }
@@ -97,7 +117,7 @@ def generer(systeme, utilisateur, fournisseur=None):
             "model": config["modele"],
             "stream": False,
             "temperature": 0.1,
-            "max_tokens": 1500,
+            "max_tokens": 500,
             "response_format": {"type": "json_object"},
             "messages": messages
         }
@@ -155,7 +175,7 @@ def generer(systeme, utilisateur, fournisseur=None):
         if not isinstance(contenu, str) or not contenu.strip():
             raise ValueError("Le modèle a retourné une réponse vide.")
 
-        resultat = json.loads(contenu)
+        resultat = _parser_json(contenu)
 
         if not isinstance(resultat, dict):
             raise ValueError("La réponse doit être un objet JSON.")
@@ -182,7 +202,7 @@ def generer(systeme, utilisateur, fournisseur=None):
             f"Erreur HTTP {fournisseur} : {detail}"
         ) from erreur
 
-    except (json.JSONDecodeError, KeyError, IndexError) as erreur:
+    except (json.JSONDecodeError, KeyError, IndexError, ValueError) as erreur:
         raise RuntimeError(
             f"Réponse invalide reçue de {fournisseur}."
         ) from erreur
