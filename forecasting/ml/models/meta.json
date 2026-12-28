@@ -1,0 +1,1 @@
+{"window": 168, "horizon": 24, "features": ["power", "hour_sin", "hour_cos", "dow_sin", "dow_cos"], "cell": "gru", "units": 128}
